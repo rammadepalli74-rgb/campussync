@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0f1f3d;
+  --color-navy-light: #162b52;
+  --color-navy-hover: #1c3563;
+  --color-royal: #1d4ed8;
+  --color-royal-dark: #1e40af;
+  --color-royal-soft: #eff6ff;
+  --color-teal: #0d9488;
+  --color-teal-dark: #0f766e;
+  --color-teal-soft: #f0fdfa;
+  --color-canvas: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-ink: #0f172a;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f4f6fa;
+    color: #0f172a;
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #f4f6fa;
+    color: #0f172a;
+    overflow-x: clip;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    overflow-wrap: break-word;
+  }
+
+  img, video, canvas, svg {
+    max-width: 100%;
+  }
+
+  img, video {
+    height: auto;
+  }
+
+  p, a, span, td, th, li {
+    overflow-wrap: anywhere;
+  }
+
+  button, a, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.campus-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(15, 31, 61, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 31, 61, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.card-shadow {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 16px -4px rgba(15, 31, 61, 0.06);
+}
+
+.card-shadow-hover {
+  box-shadow: 0 10px 26px -8px rgba(15, 31, 61, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* =========================================================
+   Responsive Breakpoint System
+   - Small mobile:   320px - 480px
+   - Large mobile:   481px - 767px
+   - Tablet:         768px - 1023px
+   - Laptop:        1024px - 1439px
+   - Large desktop: 1440px+
+   ========================================================= */
+
+/* Small mobile (320px - 480px) */
+@media (max-width: 480px) {
+  html {
+    font-size: 14.5px;
+  }
+
+  .card-shadow {
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 2px 8px -2px rgba(15, 31, 61, 0.05);
+  }
+}
+
+/* Large mobile (481px - 767px) */
+@media (min-width: 481px) and (max-width: 767px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+/* Touch devices: prevent iOS zoom on focus & ensure comfortable tap targets */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  button,
+  [role="tab"] {
+    min-height: 40px;
+  }
+}
+
+/* Tablet (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  html {
+    font-size: 15.5px;
+  }
+}
+
+/* Laptop (1024px - 1439px) */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* Large desktop (1440px+) */
+@media (min-width: 1440px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* Landscape orientation on phones */
+@media (max-height: 520px) and (orientation: landscape) {
+  .modal-responsive-panel {
+    max-height: 94dvh;
+  }
+}
